@@ -1,0 +1,26 @@
+# Python 本地环境与缓存
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# P00 隔离验证沙箱与打包产物（不进入仓库与发布包）
+p00-sandbox/
+
+# 通用构建产物
+build/
+dist/
+
+# 本地开发数据与检查缓存（P04 正式工程）
+data/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+src/*.egg-info/
+
+# 本地交付发布产物（体积大，不入源码仓库）
+release/
+.codebuddy/
+阶段提示词/
+prototype/
+docs/05-测试验收/evidence/

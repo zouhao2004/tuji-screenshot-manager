@@ -1,0 +1,138 @@
+/* 图迹 · P03 设计令牌（默认浅色优先，暗色完整映射，支持减少动态效果） */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-content: #fbfbfd;
+  --bg-sidebar: rgba(243, 244, 248, 0.86);
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f1f2f6;
+  --bg-hover: rgba(0, 0, 0, 0.045);
+  --bg-active: rgba(0, 0, 0, 0.075);
+  --bg-selected: rgba(0, 113, 227, 0.11);
+  --bg-accent-soft: rgba(0, 113, 227, 0.1);
+  --bg-glass-dark: rgba(28, 28, 32, 0.72);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #98989f;
+  --text-on-accent: #ffffff;
+
+  --separator: rgba(0, 0, 0, 0.08);
+  --separator-strong: rgba(0, 0, 0, 0.14);
+
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-press: #0066cc;
+  --accent-ring: rgba(0, 113, 227, 0.28);
+
+  --success: #248a3d;
+  --warning: #c93400;
+  --warning-bg: rgba(255, 149, 0, 0.12);
+  --danger: #d92d20;
+  --danger-bg: rgba(255, 59, 48, 0.1);
+
+  --media-matte: #eceef3;
+  --media-matte-2: #e3e6ee;
+  --viewer-bg: rgba(14, 14, 18, 0.97);
+  --viewer-panel: rgba(34, 34, 40, 0.84);
+  --viewer-text: #f5f5f7;
+
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.07);
+  --shadow-float: 0 18px 50px rgba(0, 0, 0, 0.14), 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-pill: 0 8px 28px rgba(0, 0, 0, 0.28);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  --text-display: 28px;
+  --text-title: 20px;
+  --text-headline: 15px;
+  --text-body: 13.5px;
+  --text-caption: 12px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-normal: 220ms;
+  --dur-slow: 320ms;
+
+  --sidebar-w: 252px;
+  --topbar-h: 64px;
+  --thumb-min: 230px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-content: #161618;
+  --bg-sidebar: rgba(29, 29, 34, 0.88);
+  --bg-elevated: #242429;
+  --bg-subtle: #1e1e23;
+  --bg-hover: rgba(255, 255, 255, 0.065);
+  --bg-active: rgba(255, 255, 255, 0.11);
+  --bg-selected: rgba(10, 132, 255, 0.22);
+  --bg-accent-soft: rgba(10, 132, 255, 0.2);
+  --bg-glass-dark: rgba(40, 40, 46, 0.78);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #6e6e73;
+  --text-on-accent: #ffffff;
+
+  --separator: rgba(255, 255, 255, 0.09);
+  --separator-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #0a84ff;
+  --accent-hover: #1e90ff;
+  --accent-press: #0071e3;
+  --accent-ring: rgba(10, 132, 255, 0.38);
+
+  --success: #32d74b;
+  --warning: #ffb340;
+  --warning-bg: rgba(255, 159, 10, 0.16);
+  --danger: #ff453a;
+  --danger-bg: rgba(255, 69, 58, 0.16);
+
+  --media-matte: #232329;
+  --media-matte-2: #1c1c21;
+  --viewer-bg: rgba(10, 10, 13, 0.98);
+  --viewer-panel: rgba(42, 42, 50, 0.86);
+
+  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.32);
+  --shadow-float: 0 18px 50px rgba(0, 0, 0, 0.46), 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 30px 90px rgba(0, 0, 0, 0.6);
+}
+
+html.reduce-motion,
+html.reduce-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.allow-motion) *,
+  html:not(.allow-motion) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

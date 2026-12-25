@@ -1,0 +1,5 @@
+pywebview==6.2.1
+Pillow==13.0.0
+watchdog==7.1.1
+Send2Trash==2.2.0
+pywin32==312
